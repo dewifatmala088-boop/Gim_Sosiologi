@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tebak Relasi: Proses Sosial Asosiatif dan Disosiatif - Sosiologi Kelas X</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- SheetJS untuk Ekspor Excel (.xlsx) asli -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+    <!-- Google Fonts: Fredoka & Nunito untuk nuansa 3D Kartun / Pixar yang ramah dan terbaca jelas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --wood-light: #d98a3c;
+            --wood-mid: #b5651d;
+            --wood-dark: #6e350b;
+            --wood-shadow: #3d1c04;
+            --gold-bright: #ffd700;
+            --gold-deep: #d97706;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background: #1b4d2e;
+            min-height: 100vh;
+            color: #2d1a0e;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', cursive, sans-serif;
+        }
+
+        /* ================= LATAR BELAKANG HUTAN TROPIS CERAH GAYA 3D PIXAR ================= */
+        .forest-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: linear-gradient(180deg, #5ce1e6 0%, #9be978 32%, #47a842 68%, #1e6029 100%);
+            overflow: hidden;
+        }
+
+        /* Sinar Matahari Menembus Kanopi (God Rays) */
+        .sun-rays {
+            position: absolute;
+            top: -15%;
+            left: 10%;
+            width: 140%;
+            height: 140%;
+            background: repeating-conic-gradient(
+                from 15deg at 25% 0%,
+                rgba(255, 252, 210, 0.28) 0deg 8deg,
+                transparent 8deg 22deg
+            );
+            animation: raySway 14s ease-in-out infinite alternate;
+            pointer-events: none;
+            filter: blur(4px);
+        }
+
+        @keyframes raySway {
+            0% { transform: rotate(-3deg) scale(1); opacity: 0.75; }
+            100% { transform: rotate(4deg) scale(1.05); opacity: 0.95; }
+        }
+
+        /* Partikel Cahaya / Kunang-Kunang Melayang */
+        .firefly {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fffbe0 0%, #fde047 55%, rgba(253, 224, 71, 0) 100%);
+            box-shadow: 0 0 12px 3px rgba(254, 240, 138, 0.8);
+            pointer-events: none;
+            animation: floatParticle linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% { transform: translateY(0) translateX(0) scale(0.7); opacity: 0; }
+            25% { opacity: 0.95; }
+            75% { opacity: 0.85; }
+            100% { transform: translateY(-180px) translateX(45px) scale(1.2); opacity: 0; }
+        }
+
+        /* ================= SPANDUK KAYU PEDESAAN 3D (RUSTIC WOODEN BANNER) ================= */
+        .wood-sign-wrapper {
+            position: relative;
+            animation: signSwing 5s ease-in-out infinite;
+            transform-origin: top center;
+        }
+
+        @keyframes signSwing {
+            0%, 100% { transform: rotate(-0.8deg); }
+            50% { transform: rotate(0.8deg); }
+        }
+
+        .wood-plank-banner {
+            background:
+                repeating-linear-gradient(
+                    180deg,
+                    rgba(255, 255, 255, 0.06) 0px,
+                    rgba(255, 255, 255, 0.06) 3px,
+                    rgba(61, 28, 4, 0.14) 4px,
+                    rgba(61, 28, 4, 0.14) 8px
+                ),
+                linear-gradient(180deg, #df9143 0%, #b9671f 48%, #8f470f 100%);
+            border: 5px solid #592806;
+            border-radius: 26px;
+            box-shadow:
+                inset 0 5px 10px rgba(255, 232, 185, 0.55),
+                inset 0 -8px 14px rgba(56, 22, 2, 0.65),
+                0 14px 0 #4d2205,
+                0 22px 28px rgba(0, 0, 0, 0.42);
+            position: relative;
+        }
+
+        /* Paku/Baut Logam 3D di sudut papan kayu */
+        .wood-nail {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #e2e8f0, #64748b 65%, #1e293b 100%);
+            box-shadow: 0 2px 3px rgba(0,0,0,0.6), inset 0 1px 2px rgba(255,255,255,0.8);
+            position: absolute;
+        }
+
+        /* Teks Judul 3D Warna-Warni Bergaya Kartun Pixar */
+        .title-3d-colorful {
+            font-family: 'Fredoka', cursive, sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            line-height: 1.15;
+            text-shadow:
+                0 3px 0 #3b1702,
+                0 5px 0 #260e00,
+                0 8px 14px rgba(0, 0, 0, 0.55);
+            -webkit-text-stroke: 1.5px #421a03;
+        }
+
+        /* ================= TOMBOL KAYU 3D INTERAKTIF ================= */
+        .wood-btn {
+            background:
+                repeating-linear-gradient(
+                    90deg,
+                    rgba(255,255,255,0.05) 0px,
+                    rgba(255,255,255,0.05) 6px,
+                    rgba(0,0,0,0.06) 7px,
+                    rgba(0,0,0,0.06) 14px
+                ),
+                linear-gradient(180deg, #f3a847 0%, #cf741d 55%, #9e4d0c 100%);
+            border: 4px solid #4f2204;
+            border-radius: 22px;
+            box-shadow:
+                inset 0 4px 6px rgba(255, 244, 214, 0.7),
+                inset 0 -5px 8px rgba(74, 30, 3, 0.6),
+                0 8px 0 #451c03,
+                0 14px 20px rgba(0, 0, 0, 0.35);
+            transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, filter 0.14s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .wood-btn:hover {
+            transform: translateY(-4px) scale(1.03);
+            filter: brightness(1.07);
+            box-shadow:
+                inset 0 4px 8px rgba(255, 244, 214, 0.85),
+                inset 0 -5px 8px rgba(74, 30, 3, 0.6),
+                0 12px 0 #451c03,
+                0 18px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .wood-btn:active {
+            transform: translateY(5px) scale(0.98);
+            box-shadow:
+                inset 0 3px 6px rgba(74, 30, 3, 0.7),
+                0 3px 0 #451c03,
+                0 6px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Tombol MULAI Utama dengan Animasi Denyut & Kilau */
+        .start-btn-pulse {
+            background:
+                radial-gradient(circle at 30% 20%, rgba(255,255,255,0.45), transparent 55%),
+                linear-gradient(180deg, #ffbe3b 0%, #e67e17 52%, #b54d07 100%);
+            animation: pulseGlow 2.4s infinite ease-in-out;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow:
+                    inset 0 5px 8px rgba(255, 250, 225, 0.85),
+                    inset 0 -6px 10px rgba(92, 34, 2, 0.65),
+                    0 9px 0 #4a1d02,
+                    0 0 22px rgba(255, 215, 0, 0.65);
+            }
+            50% {
+                box-shadow:
+                    inset 0 5px 10px rgba(255, 250, 225, 0.95),
+                    inset 0 -6px 10px rgba(92, 34, 2, 0.65),
+                    0 9px 0 #4a1d02,
+                    0 0 38px rgba(255, 230, 80, 0.95);
+            }
+        }
+
+        /* Peti Harta Karun Interaktif */
+        .treasure-chest-btn {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+        }
+        .treasure-chest-btn:hover {
+            transform: translateY(-6px) scale(1.06) rotate(1.5deg);
+        }
+        .treasure-chest-btn:active {
+            transform: translateY(2px) scale(0.96);
+        }
+        .chest-sparkle {
+            animation: sparkleSpin 3s linear infinite;
+            transform-origin: center;
+        }
+        @keyframes sparkleSpin {
+            0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.7; }
+            50% { transform: scale(1.2) rotate(180deg); opacity: 1; }
+        }
+
+        /* Kartu Kaca/Kayu Modern untuk Gameplay & Modal */
+        .game-card-panel {
+            background: linear-gradient(180deg, #fffdf7 0%, #fef5e3 100%);
+            border: 5px solid #7c3f11;
+            border-radius: 28px;
+            box-shadow:
+                0 12px 0 #4f2506,
+                0 22px 35px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Tombol Pilihan Jawaban 3D */
+        .option-btn {
+            background: linear-gradient(180deg, #ffffff 0%, #f3efe6 100%);
+            border: 3px solid #cbd5e1;
+            border-bottom-width: 6px;
+            border-radius: 20px;
+            transition: all 0.16s ease;
+            cursor: pointer;
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            border-color: #f59e0b;
+            background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+            box-shadow: 0 8px 16px rgba(245, 158, 11, 0.22);
+        }
+        .option-btn:active:not(:disabled) {
+            transform: translateY(2px);
+            border-bottom-width: 3px;
+        }
+        .option-btn.correct {
+            background: linear-gradient(180deg, #dcfce7 0%, #86efac 100%) !important;
+            border-color: #16a34a !important;
+            color: #14532d !important;
+        }
+        .option-btn.wrong {
+            background: linear-gradient(180deg, #fee2e2 0%, #fca5a5 100%) !important;
+            border-color: #dc2626 !important;
+            color: #7f1d1d !important;
+        }
+
+        /* Animasi Karakter Bernapas Lembut */
+        .char-breathe {
+            animation: breatheChar 3.5s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+        @keyframes breatheChar {
+            0%, 100% { transform: scaleY(1) translateY(0); }
+            50% { transform: scaleY(1.025) translateY(-3px); }
+        }
+
+        /* Animasi Pop Modal */
+        .modal-pop {
+            animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.82) translateY(20px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        /* Scrollbar Kustom di Modal Materi */
+        .custom-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f5e6cc;
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #b5651d;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative">
+
+    <!-- ================= LATAR BELAKANG HUTAN TROPIS CERAH 3D PIXAR ================= -->
+    <div class="forest-bg" aria-hidden="true">
+        <div class="sun-rays"></div>
+        <!-- SVG Pemandangan Hutan Tropis Berlapis (Bukit, Pepohonan Rindang, Sulur, Semak & Bunga) -->
+        <svg class="w-full h-full object-cover" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+            <defs>
+                <!-- Gradien Cahaya Matahari -->
+                <radialGradient id="sunGlow" cx="22%" cy="12%" r="45%">
+                    <stop offset="0%" stop-color="#fffef0" stop-opacity="0.95"/>
+                    <stop offset="35%" stop-color="#fef08a" stop-opacity="0.5"/>
+                    <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
+                </radialGradient>
+                <!-- Gradien Bukit Belakang -->
+                <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#65c962"/>
+                    <stop offset="100%" stop-color="#2d8a3e"/>
+                </linearGradient>
+                <!-- Gradien Bukit Tengah -->
+                <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#4db849"/>
+                    <stop offset="100%" stop-color="#1d6b2c"/>
+                </linearGradient>
+                <!-- Gradien Tanah Hutan Depan -->
+                <linearGradient id="groundFront" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#68d149"/>
+                    <stop offset="45%" stop-color="#3da336"/>
+                    <stop offset="100%" stop-color="#1c5c22"/>
+                </linearGradient>
+                <!-- Gradien Batang Pohon 3D -->
+                <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#5c2d16"/>
+                    <stop offset="40%" stop-color="#8c4a27"/>
+                    <stop offset="80%" stop-color="#6b3418"/>
+                    <stop offset="100%" stop-color="#3d1b0b"/>
+                </linearGradient>
+                <!-- Gradien Dedaunan Kanopi 3D -->
+                <radialGradient id="canopyLight" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#a3e635"/>
+                    <stop offset="55%" stop-color="#4d7c0f"/>
+                    <stop offset="100%" stop-color="#1a4718"/>
+                </radialGradient>
+                <radialGradient id="canopyVibrant" cx="35%" cy="25%" r="70%">
+                    <stop offset="0%" stop-color="#bef264"/>
+                    <stop offset="50%" stop-color="#22c55e"/>
+                    <stop offset="100%" stop-color="#14532d"/>
+                </radialGradient>
+            </defs>
+
+            <!-- Cahaya Matahari Hangat -->
+            <circle cx="320" cy="110" r="420" fill="url(#sunGlow)"/>
+
+            <!-- Bukit & Siluet Hutan Jauh -->
+            <path d="M-50,580 Q250,430 600,540 T1250,490 L1500,530 L1500,900 L-50,900 Z" fill="url(#hillFar)" opacity="0.85"/>
+            <path d="M-50,640 Q420,520 820,620 T1500,560 L1500,900 L-50,900 Z" fill="url(#hillMid)"/>
+
+            <!-- Pohon Raksasa Kiri (3D Shaded) -->
+            <path d="M40,900 C55,640 70,380 25,120 L155,120 C130,380 145,650 185,900 Z" fill="url(#trunkGrad)"/>
+            <path d="M120,420 Q230,340 310,270 L290,245 Q200,310 115,375 Z" fill="url(#trunkGrad)"/>
+            <!-- Akar Pohon Kiri -->
+            <path d="M45,840 Q10,880 -20,900 L195,900 Q165,865 145,820 Z" fill="#4a220e"/>
+
+            <!-- Pohon Raksasa Kanan (3D Shaded) -->
+            <path d="M1260,900 C1285,630 1295,370 1270,110 L1410,110 C1375,380 1390,650 1430,900 Z" fill="url(#trunkGrad)"/>
+            <path d="M1290,460 Q1180,380 1095,310 L1115,285 Q1210,350 1295,415 Z" fill="url(#trunkGrad)"/>
+
+            <!-- Kanopi Dedaunan Atas & Samping Bergaya Pixar -->
+            <g>
+                <circle cx="90" cy="110" r="170" fill="url(#canopyVibrant)"/>
+                <circle cx="270" cy="70" r="145" fill="url(#canopyLight)"/>
+                <circle cx="460" cy="30" r="120" fill="url(#canopyVibrant)"/>
+                <circle cx="1340" cy="100" r="180" fill="url(#canopyVibrant)"/>
+                <circle cx="1140" cy="65" r="145" fill="url(#canopyLight)"/>
+                <circle cx="950" cy="25" r="115" fill="url(#canopyVibrant)"/>
+            </g>
+
+            <!-- Sulur Tanaman Gantung -->
+            <path d="M350,0 Q375,110 340,210" stroke="#2e7d32" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <ellipse cx="342" cy="150" rx="14" ry="7" transform="rotate(-25 342 150)" fill="#84cc16"/>
+            <ellipse cx="358" cy="185" rx="14" ry="7" transform="rotate(25 358 185)" fill="#4ade80"/>
+
+            <path d="M1060,0 Q1035,105 1070,195" stroke="#2e7d32" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <ellipse cx="1055" cy="135" rx="14" ry="7" transform="rotate(25 1055 135)" fill="#84cc16"/>
+            <ellipse cx="1068" cy="175" rx="14" ry="7" transform="rotate(-20 1068 175)" fill="#4ade80"/>
+
+            <!-- Padang Rumput Depan -->
+            <path d="M-30,720 Q360,670 720,715 T1470,695 L1470,910 L-30,910 Z" fill="url(#groundFront)"/>
+
+            <!-- Semak Tropis & Bunga Warna-Warni di Sudut Bawah -->
+            <g>
+                <circle cx="70" cy="830" r="85" fill="#15803d"/>
+                <circle cx="155" cy="855" r="70" fill="#22c55e"/>
+                <circle cx="235" cy="875" r="55" fill="#4ade80"/>
+                <!-- Bunga Tropis Kiri -->
+                <circle cx="135" cy="825" r="11" fill="#fb7185"/>
+                <circle cx="135" cy="825" r="4" fill="#fef08a"/>
+                <circle cx="195" cy="848" r="10" fill="#facc15"/>
+                <circle cx="195" cy="848" r="4" fill="#ea580c"/>
+
+                <circle cx="1370" cy="825" r="90" fill="#15803d"/>
+                <circle cx="1280" cy="855" r="72" fill="#22c55e"/>
+                <circle cx="1195" cy="875" r="55" fill="#4ade80"/>
+                <!-- Bunga Tropis Kanan -->
+                <circle cx="1305" cy="820" r="12" fill="#38bdf8"/>
+                <circle cx="1305" cy="820" r="4" fill="#fef08a"/>
+                <circle cx="1235" cy="850" r="10" fill="#f472b6"/>
+                <circle cx="1235" cy="850" r="4" fill="#fef08a"/>
+            </g>
+        </svg>
+        <!-- Container Partikel Cahaya Dinamis -->
+        <div id="fireflies-container"></div>
+    </div>
+
+    <!-- ================= BAR KONTROL ATAS (AUDIO & REKAP KELAS) ================= -->
+    <header class="w-full max-w-6xl mx-auto px-4 pt-3 flex items-center justify-between z-20">
+        <!-- Badge Mata Pelajaran -->
+        <div class="bg-amber-950/80 backdrop-blur-sm text-amber-100 border-2 border-amber-500/70 px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-2 text-xs sm:text-sm font-extrabold">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>SOSIOLOGI KELAS X • KURIKULUM MERDEKA</span>
+        </div>
+
+        <!-- Tombol Audio & Rekap Excel Kelas -->
+        <div class="flex items-center gap-2">
+            <button onclick="openRecordsModal()" class="wood-btn px-3 py-1.5 sm:px-4 sm:py-2 text-white font-extrabold text-xs sm:text-sm flex items-center gap-1.5" title="Lihat & Unduh Rekap Nilai Excel Kelas">
+                <span>📊</span>
+                <span class="hidden sm:inline">Rekap Excel</span>
+                <span id="saved-count-badge" class="bg-emerald-500 text-white text-xs px-1.5 py-0.5 rounded-full border border-emerald-200">0</span>
+            </button>
+            <button id="btn-sound-toggle" onclick="toggleSound()" class="wood-btn p-2 sm:px-3.5 sm:py-2 text-white font-extrabold text-sm flex items-center gap-1" title="Aktifkan/Matikan Suara">
+                <span id="sound-icon">🔊</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ================= LAYAR 1: MENU UTAMA GAYA 3D PIXAR ================= -->
+    <main id="screen-main-menu" class="flex-1 w-full max-w-6xl mx-auto px-4 py-2 flex flex-col items-center justify-between z-10">
+
+        <!-- BAGIAN ATAS: SPANDUK KAYU PEDESAAN BESAR DENGAN TALI GANTUNG -->
+        <div class="wood-sign-wrapper w-full max-w-3xl mt-1">
+            <!-- Tali Gantung Kiri & Kanan -->
+            <div class="flex justify-between px-12 sm:px-24 -mb-2 relative z-0">
+                <div class="w-2.5 h-7 sm:h-9 bg-gradient-to-r from-amber-800 via-amber-500 to-amber-900 rounded-full border border-amber-950 shadow"></div>
+                <div class="w-2.5 h-7 sm:h-9 bg-gradient-to-r from-amber-800 via-amber-500 to-amber-900 rounded-full border border-amber-950 shadow"></div>
+            </div>
+
+            <!-- Papan Kayu Pedesaan Besar -->
+            <div class="wood-plank-banner px-5 py-4 sm:px-10 sm:py-5 text-center relative z-10">
+                <!-- Paku Sudut 3D -->
+                <span class="wood-nail top-3 left-3"></span>
+                <span class="wood-nail top-3 right-3"></span>
+                <span class="wood-nail bottom-3 left-3"></span>
+                <span class="wood-nail bottom-3 right-3"></span>
+
+                <!-- Daun Hiasan di Sudut Papan -->
+                <div class="inline-block bg-amber-950/75 text-amber-200 text-[11px] sm:text-xs font-extrabold tracking-wider uppercase px-3.5 py-1 rounded-full border border-amber-400/50 mb-1.5 shadow">
+                    ✨ Petualangan Interaksi Sosial ✨
+                </div>
+
+                <!-- Teks 3D Warna-Warni -->
+                <h1 class="title-3d-colorful text-2xl sm:text-4xl md:text-5xl tracking-wide">
+                    <span class="text-amber-300">Proses</span>
+                    <span class="text-emerald-300">Sosial</span>
+                    <span class="text-sky-300">Asosiatif</span>
+                    <span class="text-white text-xl sm:text-3xl md:text-4xl block sm:inline">dan</span>
+                    <span class="text-rose-300">Disosiatif</span>
+                </h1>
+            </div>
+        </div>
+
+        <!-- BAGIAN TENGAH: ILUSTRASI KARAKTER MANUSIA 3D PIXAR & TOMBOL KAYU "MULAI" -->
+        <div class="w-full max-w-5xl my-2 grid grid-cols-1 lg:grid-cols-12 items-center gap-3 sm:gap-5">
+
+            <!-- SISI KIRI: KARAKTER INTERAKSI ASOSIATIF (GOTONG ROYONG & BERJABAT TANGAN) -->
+            <div class="lg:col-span-4 flex flex-col items-center">
+                <div class="relative w-64 sm:w-72 h-44 sm:h-52 char-breathe">
+                    <svg viewBox="0 0 320 230" class="w-full h-full drop-shadow-xl">
+                        <defs>
+                            <!-- Shading Kulit 3D Pixar -->
+                            <radialGradient id="skinWarm" cx="35%" cy="30%" r="70%">
+                                <stop offset="0%" stop-color="#ffdec2"/>
+                                <stop offset="65%" stop-color="#f3b283"/>
+                                <stop offset="100%" stop-color="#c97d4e"/>
+                            </radialGradient>
+                            <radialGradient id="skinTan" cx="35%" cy="30%" r="70%">
+                                <stop offset="0%" stop-color="#e5aa7d"/>
+                                <stop offset="65%" stop-color="#be7b4c"/>
+                                <stop offset="100%" stop-color="#8a4f28"/>
+                            </radialGradient>
+                            <linearGradient id="shirtBlue3D" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#38bdf8"/>
+                                <stop offset="100%" stop-color="#0369a1"/>
+                            </linearGradient>
+                            <linearGradient id="shirtGreen3D" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#4ade80"/>
+                                <stop offset="100%" stop-color="#15803d"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Bayangan Lantai -->
+                        <ellipse cx="160" cy="212" rx="125" ry="14" fill="rgba(0,0,0,0.28)"/>
+
+                        <!-- Ikon Hati / Harmoni Melayang -->
+                        <g transform="translate(145, 16)">
+                            <circle cx="15" cy="15" r="18" fill="#fef08a" opacity="0.85"/>
+                            <path d="M15 24 C15 24 5 17 5 11 C5 7.5 8 5 11 5 C13 5 14.5 6 15 7.5 C15.5 6 17 5 19 5 C22 5 25 7.5 25 11 C25 17 15 24 15 24 Z" fill="#10b981"/>
+                        </g>
+
+                        <!-- KARAKTER 1 (Kiri - Pelajar Putri Tersenyum Ramah) -->
+                        <g transform="translate(38, 36)">
+                            <!-- Rambut Belakang -->
+                            <path d="M22,52 C14,82 18,112 34,118 L86,118 C102,112 106,82 98,52 Z" fill="#3b2314"/>
+                            <!-- Badan / Baju -->
+                            <path d="M28,112 C28,94 92,94 92,112 L98,172 L22,172 Z" fill="url(#shirtGreen3D)"/>
+                            <!-- Lengan Menjulur Berjabat Tangan -->
+                            <path d="M84,116 Q116,132 132,126" stroke="url(#skinWarm)" stroke-width="16" stroke-linecap="round" fill="none"/>
+                            <!-- Kepala 3D -->
+                            <ellipse cx="60" cy="60" rx="34" ry="37" fill="url(#skinWarm)"/>
+                            <!-- Poni Rambut -->
+                            <path d="M26,54 C28,22 92,22 94,54 C82,38 66,44 60,34 C50,45 36,42 26,54 Z" fill="#4a2c18"/>
+                            <!-- Mata Ekspresif Pixar -->
+                            <ellipse cx="48" cy="60" rx="5.5" ry="6.5" fill="#1e293b"/>
+                            <circle cx="46.5" cy="58" r="2" fill="#ffffff"/>
+                            <ellipse cx="72" cy="60" rx="5.5" ry="6.5" fill="#1e293b"/>
+                            <circle cx="70.5" cy="58" r="2" fill="#ffffff"/>
+                            <!-- Pipi Merona -->
+                            <ellipse cx="40" cy="70" rx="5" ry="3" fill="#fb7185" opacity="0.5"/>
+                            <ellipse cx="80" cy="70" rx="5" ry="3" fill="#fb7185" opacity="0.5"/>
+                            <!-- Senyum Lebar -->
+                            <path d="M49,74 Q60,86 71,74" stroke="#7c2d12" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                        </g>
+
+                        <!-- KARAKTER 2 (Kanan - Pelajar Putra Tersenyum Berjabat Tangan) -->
+                        <g transform="translate(162, 32)">
+                            <!-- Badan / Baju -->
+                            <path d="M26,116 C26,96 94,96 94,116 L100,176 L20,176 Z" fill="url(#shirtBlue3D)"/>
+                            <!-- Lengan Menjulur Berjabat Tangan -->
+                            <path d="M32,120 Q4,136 -10,130" stroke="url(#skinTan)" stroke-width="16" stroke-linecap="round" fill="none"/>
+                            <!-- Kepala 3D -->
+                            <ellipse cx="60" cy="62" rx="34" ry="37" fill="url(#skinTan)"/>
+                            <!-- Rambut 3D -->
+                            <path d="M25,55 C24,20 96,18 95,55 C86,36 42,34 25,55 Z" fill="#1e1b18"/>
+                            <!-- Mata Ekspresif Pixar -->
+                            <ellipse cx="48" cy="62" rx="5.5" ry="6.5" fill="#1e293b"/>
+                            <circle cx="46.5" cy="60" r="2" fill="#ffffff"/>
+                            <ellipse cx="72" cy="62" rx="5.5" ry="6.5" fill="#1e293b"/>
+                            <circle cx="70.5" cy="60" r="2" fill="#ffffff"/>
+                            <!-- Senyum Ramah -->
+                            <path d="M48,76 Q60,88 72,76" stroke="#5c210c" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                        </g>
+
+                        <!-- Genggaman Jabat Tangan di Tengah -->
+                        <circle cx="160" cy="162" r="14" fill="#f3b283" stroke="#8a4f28" stroke-width="2.5"/>
+                    </svg>
+                </div>
+                <span class="bg-emerald-600 text-white font-extrabold text-xs sm:text-sm px-4 py-1 rounded-full border-2 border-emerald-200 shadow-md -mt-2">
+                    🤝 Asosiatif (Harmoni & Kerja Sama)
+                </span>
+            </div>
+
+            <!-- TENGAH: TOMBOL KAYU 3D BESAR "MULAI" -->
+            <div class="lg:col-span-4 flex flex-col items-center justify-center my-1">
+                <button onclick="openStudentModal()" class="wood-btn start-btn-pulse px-10 py-5 sm:px-12 sm:py-6 rounded-3xl flex flex-col items-center group">
+                    <div class="flex items-center gap-3">
+                        <span class="text-3xl sm:text-4xl drop-shadow group-hover:scale-125 transition-transform">▶️</span>
+                        <span class="font-display text-3xl sm:text-5xl font-bold text-white tracking-wider drop-shadow-[0_4px_0_#4a1d02]">
+                            MULAI
+                        </span>
+                    </div>
+                    <span class="text-amber-100 text-xs sm:text-sm font-extrabold mt-1 tracking-wide">
+                        Mainkan Misi Sosiologi!
+                    </span>
+                </button>
+            </div>
+
+            <!-- SISI KANAN: KARAKTER INTERAKSI DISOSIATIF (KOMPETISI & DEBAT SEHAT) -->
+            <div class="lg:col-span-4 flex flex-col items-center">
+                <div class="relative w-64 sm:w-72 h-44 sm:h-52 char-breathe" style="animation-delay: 1.2s;">
+                    <svg viewBox="0 0 320 230" class="w-full h-full drop-shadow-xl">
+                        <defs>
+                            <linearGradient id="shirtOrange3D" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#fb923c"/>
+                                <stop offset="100%" stop-color="#c2410c"/>
+                            </linearGradient>
+                            <linearGradient id="shirtPurple3D" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#c084fc"/>
+                                <stop offset="100%" stop-color="#6b21a8"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Bayangan Lantai -->
+                        <ellipse cx="160" cy="212" rx="125" ry="14" fill="rgba(0,0,0,0.28)"/>
+
+                        <!-- Simbol Petir / Adu Argumen & Kompetisi di Tengah -->
+                        <g transform="translate(143, 18)">
+                            <circle cx="17" cy="17" r="18" fill="#ffe4e6" opacity="0.9"/>
+                            <polygon points="19,4 8,19 16,19 13,31 26,15 18,15" fill="#f43f5e"/>
+                        </g>
+
+                        <!-- KARAKTER 3 (Kiri - Sedang Beradu Pendapat / Kompetisi) -->
+                        <g transform="translate(36, 36)">
+                            <path d="M26,114 C26,95 94,95 94,114 L100,174 L20,174 Z" fill="url(#shirtOrange3D)"/>
+                            <!-- Gestur Tangan Menunjuk / Berargumen -->
+                            <path d="M88,122 Q115,105 124,95" stroke="url(#skinTan)" stroke-width="15" stroke-linecap="round" fill="none"/>
+                            <ellipse cx="60" cy="60" rx="34" ry="37" fill="url(#skinTan)"/>
+                            <!-- Rambut Jambul -->
+                            <path d="M26,54 C24,18 96,20 94,54 C78,34 45,35 26,54 Z" fill="#291d18"/>
+                            <!-- Alis Kompetitif -->
+                            <path d="M42,50 L54,54" stroke="#291d18" stroke-width="3.5" stroke-linecap="round"/>
+                            <path d="M78,50 L66,54" stroke="#291d18" stroke-width="3.5" stroke-linecap="round"/>
+                            <!-- Mata -->
+                            <ellipse cx="49" cy="61" rx="5" ry="6" fill="#1e293b"/>
+                            <circle cx="48" cy="59" r="1.8" fill="#ffffff"/>
+                            <ellipse cx="71" cy="61" rx="5" ry="6" fill="#1e293b"/>
+                            <circle cx="70" cy="59" r="1.8" fill="#ffffff"/>
+                            <!-- Ekspresi Berbicara / Tersenyum Kompetitif -->
+                            <path d="M50,76 Q60,83 70,76" stroke="#5c210c" stroke-width="3" stroke-linecap="round" fill="none"/>
+                        </g>
+
+                        <!-- KARAKTER 4 (Kanan - Berhijab / Rambut Ikat Merespons Debat) -->
+                        <g transform="translate(164, 34)">
+                            <path d="M26,114 C26,95 94,95 94,114 L100,174 L20,174 Z" fill="url(#shirtPurple3D)"/>
+                            <!-- Gestur Tangan -->
+                            <path d="M30,122 Q5,105 -4,96" stroke="url(#skinWarm)" stroke-width="15" stroke-linecap="round" fill="none"/>
+                            <!-- Kerudung / Rambut 3D -->
+                            <ellipse cx="60" cy="62" rx="39" ry="42" fill="#9333ea"/>
+                            <ellipse cx="60" cy="62" rx="31" ry="34" fill="url(#skinWarm)"/>
+                            <!-- Alis Ekspresif -->
+                            <path d="M42,52 L53,55" stroke="#4a2c18" stroke-width="3.2" stroke-linecap="round"/>
+                            <path d="M78,52 L67,55" stroke="#4a2c18" stroke-width="3.2" stroke-linecap="round"/>
+                            <!-- Mata -->
+                            <ellipse cx="48" cy="62" rx="5" ry="6" fill="#1e293b"/>
+                            <circle cx="47" cy="60" r="1.8" fill="#ffffff"/>
+                            <ellipse cx="72" cy="62" rx="5" ry="6" fill="#1e293b"/>
+                            <circle cx="71" cy="60" r="1.8" fill="#ffffff"/>
+                            <!-- Senyum Percaya Diri -->
+                            <path d="M50,76 Q60,84 70,76" stroke="#7c2d12" stroke-width="3" stroke-linecap="round" fill="none"/>
+                        </g>
+                    </svg>
+                </div>
+                <span class="bg-rose-600 text-white font-extrabold text-xs sm:text-sm px-4 py-1 rounded-full border-2 border-rose-200 shadow-md -mt-2">
+                    ⚡ Disosiatif (Persaingan & Pertentangan)
+                </span>
+            </div>
+
+        </div>
+
+        <!-- BAGIAN BAWAH: BAR NAVIGASI KAYU ("TP", "MATERI", "VIDEO") & PETI HARTA KARUN -->
+        <div class="w-full max-w-4xl mb-2">
+            <div class="bg-amber-950/65 backdrop-blur-md border-4 border-amber-800/90 rounded-3xl p-3 sm:p-4 shadow-2xl flex flex-wrap items-center justify-center sm:justify-between gap-3 sm:gap-4">
+
+                <!-- 3 Tombol Navigasi Utama -->
+                <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4">
+                    <!-- Tombol TP -->
+                    <button onclick="openInfoModal('tp')" class="wood-btn px-4 py-2.5 sm:px-6 sm:py-3 text-white flex items-center gap-2">
+                        <span class="text-xl sm:text-2xl">🎯</span>
+                        <span class="font-display text-lg sm:text-xl font-bold tracking-wide drop-shadow">TP</span>
+                    </button>
+
+                    <!-- Tombol MATERI -->
+                    <button onclick="openInfoModal('materi')" class="wood-btn px-4 py-2.5 sm:px-6 sm:py-3 text-white flex items-center gap-2">
+                        <span class="text-xl sm:text-2xl">📚</span>
+                        <span class="font-display text-lg sm:text-xl font-bold tracking-wide drop-shadow">MATERI</span>
+                    </button>
+
+                    <!-- Tombol VIDEO -->
+                    <button onclick="openInfoModal('video')" class="wood-btn px-4 py-2.5 sm:px-6 sm:py-3 text-white flex items-center gap-2">
+                        <span class="text-xl sm:text-2xl">🎬</span>
+                        <span class="font-display text-lg sm:text-xl font-bold tracking-wide drop-shadow">VIDEO</span>
+                    </button>
+                </div>
+
+                <!-- Peti Harta Karun Interaktif "Tebak relasi: Asosiatif dan disosiatif" -->
+                <button onclick="openTreasureModal()" class="treasure-chest-btn bg-gradient-to-r from-amber-500/30 via-yellow-400/30 to-amber-500/30 border-2 border-yellow-300/80 rounded-2xl px-3.5 py-2 flex items-center gap-3 shadow-lg">
+                    <!-- SVG Peti Harta Karun 3D Berkilau -->
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 relative flex-shrink-0">
+                        <svg viewBox="0 0 100 90" class="w-full h-full drop-shadow-md">
+                            <!-- Cahaya Emas dari Dalam Peti -->
+                            <ellipse cx="50" cy="42" rx="36" ry="16" fill="#fef08a" opacity="0.85"/>
+                            <!-- Badan Peti Kayu -->
+                            <rect x="14" y="42" width="72" height="38" rx="8" fill="#92400e" stroke="#451a03" stroke-width="4"/>
+                            <!-- Tutup Peti Sedikit Terbuka -->
+                            <path d="M12,42 C12,20 88,20 88,42 Z" fill="#b45309" stroke="#451a03" stroke-width="4"/>
+                            <!-- Sabuk Emas Peti -->
+                            <rect x="24" y="24" width="8" height="56" fill="#fbbf24" stroke="#78350f" stroke-width="2"/>
+                            <rect x="68" y="24" width="8" height="56" fill="#fbbf24" stroke="#78350f" stroke-width="2"/>
+                            <!-- Gembok Emas Tengah -->
+                            <rect x="42" y="36" width="16" height="18" rx="4" fill="#fde047" stroke="#78350f" stroke-width="2.5"/>
+                            <circle cx="50" cy="45" r="2.5" fill="#78350f"/>
+                            <!-- Bintang Kilau -->
+                            <polygon class="chest-sparkle" points="85,12 88,20 96,23 88,26 85,34 82,26 74,23 82,20" fill="#fef08a"/>
+                        </svg>
+                    </div>
+                    <div class="text-left">
+                        <div class="text-[10px] sm:text-xs font-black uppercase tracking-wider text-yellow-300">
+                            🏆 Peti Misi & Bonus
+                        </div>
+                        <div class="font-display text-xs sm:text-sm md:text-base font-bold text-white leading-tight drop-shadow">
+                            Tebak relasi: Asosiatif dan disosiatif
+                        </div>
+                    </div>
+                </button>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= LAYAR 2: ARENA PERMAINAN INTERAKTIF ================= -->
+    <section id="screen-game" class="hidden flex-1 w-full max-w-4xl mx-auto px-4 py-3 flex flex-col justify-center z-10">
+        <div class="game-card-panel p-4 sm:p-6 md:p-7 relative">
+
+            <!-- Header HUD Permainan -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b-2 border-amber-200">
+                <!-- Info Pemain -->
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 rounded-2xl bg-amber-500 text-white font-display font-bold flex items-center justify-center text-lg shadow">
+                        🧑‍🎓
+                    </div>
+                    <div>
+                        <div id="hud-player-name" class="font-extrabold text-sm sm:text-base text-amber-950 leading-none">Siswa</div>
+                        <div id="hud-player-class" class="text-xs font-bold text-amber-700 mt-0.5">Kelas X</div>
+                    </div>
+                </div>
+
+                <!-- Progres Soal & Streak -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div id="hud-streak-badge" class="hidden bg-orange-100 border-2 border-orange-400 text-orange-700 px-2.5 py-1 rounded-xl font-extrabold text-xs sm:text-sm">
+                        🔥 Streak x<span id="hud-streak">0</span>
+                    </div>
+                    <div class="bg-sky-100 border-2 border-sky-400 text-sky-900 px-3 py-1 rounded-xl font-extrabold text-xs sm:text-sm">
+                        Soal <span id="hud-q-num">1</span>/<span id="hud-q-total">14</span>
+                    </div>
+                    <div class="bg-emerald-100 border-2 border-emerald-500 text-emerald-900 px-3 py-1 rounded-xl font-extrabold text-xs sm:text-sm">
+                        ⭐ Skor: <span id="hud-score">0</span>
+                    </div>
+                    <button onclick="confirmQuitGame()" class="bg-rose-100 hover:bg-rose-200 text-rose-700 border-2 border-rose-300 px-2.5 py-1 rounded-xl font-extrabold text-xs" title="Kembali ke Menu">
+                        ✖
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bar Progres Visual -->
+            <div class="w-full h-3 bg-amber-200/80 rounded-full overflow-hidden mb-5 border border-amber-300">
+                <div id="game-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 via-lime-400 to-amber-400 transition-all duration-300 rounded-full" style="width: 7%;"></div>
+            </div>
+
+            <!-- Kartu Skenario Kasus Masyarakat -->
+            <div class="bg-gradient-to-br from-amber-100/90 to-orange-50 border-2 border-amber-300 rounded-2xl p-4 sm:p-5 mb-5 shadow-inner">
+                <div class="flex items-center justify-between mb-2">
+                    <span id="q-type-badge" class="bg-amber-800 text-amber-100 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+                        Studi Kasus Masyarakat
+                    </span>
+                    <span id="q-emoji-illustration" class="text-3xl sm:text-4xl bg-white p-2 rounded-2xl shadow-sm border border-amber-200">
+                        🤝
+                    </span>
+                </div>
+                <p id="q-scenario-text" class="text-base sm:text-lg md:text-xl font-bold text-amber-950 leading-relaxed">
+                    Memuat studi kasus interaksi sosial...
+                </p>
+                <p id="q-prompt-text" class="mt-2.5 text-xs sm:text-sm font-extrabold text-amber-800 bg-amber-200/70 inline-block px-3 py-1 rounded-lg">
+                    Tentukan bentuk proses sosial yang tepat pada peristiwa di atas!
+                </p>
+            </div>
+
+            <!-- Grid Pilihan Jawaban -->
+            <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                <!-- Diisi dinamis oleh JS -->
+            </div>
+
+            <!-- Kotak Umpan Balik & Penjelasan Konsep Sosiologi -->
+            <div id="feedback-box" class="hidden mt-5 p-4 rounded-2xl border-2 transition-all">
+                <div class="flex items-start gap-3">
+                    <div id="feedback-icon" class="text-3xl">✅</div>
+                    <div class="flex-1">
+                        <h4 id="feedback-title" class="font-display text-lg font-bold">Tepat Sekali!</h4>
+                        <p id="feedback-explanation" class="text-xs sm:text-sm font-semibold mt-1 leading-relaxed"></p>
+                    </div>
+                </div>
+                <div class="mt-3 flex justify-end">
+                    <button id="btn-next-question" onclick="nextQuestion()" class="wood-btn px-6 py-2.5 text-white font-display font-bold text-base sm:text-lg flex items-center gap-2">
+                        <span>Lanjut Soal Berikutnya</span>
+                        <span>➡️</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= LAYAR 3: HASIL AKHIR & EKSPOR EXCEL ================= -->
+    <section id="screen-result" class="hidden flex-1 w-full max-w-4xl mx-auto px-4 py-4 flex flex-col justify-center z-10">
+        <div class="game-card-panel p-5 sm:p-8 text-center relative overflow-hidden">
+            <div class="inline-block bg-amber-200 text-amber-900 font-extrabold text-xs sm:text-sm px-4 py-1 rounded-full border border-amber-400 mb-2">
+                🎉 MISI SELESAI • LAPORAN EVALUASI SOSIOLOGI
+            </div>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-amber-950">
+                Hasil Belajar <span id="res-student-name" class="text-emerald-700">Siswa</span>
+            </h2>
+            <p id="res-student-class" class="text-sm sm:text-base font-bold text-amber-700 mb-5">Kelas X</p>
+
+            <!-- Kartu Statistik Nilai -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                <div class="bg-amber-100 border-2 border-amber-300 rounded-2xl p-3">
+                    <div class="text-xs font-extrabold text-amber-800 uppercase">Skor Akhir</div>
+                    <div id="res-score" class="font-display text-3xl sm:text-4xl font-bold text-amber-950 mt-1">100</div>
+                </div>
+                <div class="bg-emerald-100 border-2 border-emerald-300 rounded-2xl p-3">
+                    <div class="text-xs font-extrabold text-emerald-800 uppercase">Benar</div>
+                    <div id="res-correct" class="font-display text-3xl sm:text-4xl font-bold text-emerald-700 mt-1">14</div>
+                </div>
+                <div class="bg-rose-100 border-2 border-rose-300 rounded-2xl p-3">
+                    <div class="text-xs font-extrabold text-rose-800 uppercase">Salah</div>
+                    <div id="res-wrong" class="font-display text-3xl sm:text-4xl font-bold text-rose-700 mt-1">0</div>
+                </div>
+                <div class="bg-sky-100 border-2 border-sky-300 rounded-2xl p-3">
+                    <div class="text-xs font-extrabold text-sky-800 uppercase">Predikat</div>
+                    <div id="res-grade" class="font-display text-xl sm:text-2xl font-bold text-sky-800 mt-2">Sangat Baik</div>
+                </div>
+            </div>
+
+            <!-- Tombol Utama Unduh Excel (.xlsx) -->
+            <div class="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-4 mb-6">
+                <p class="text-xs sm:text-sm font-bold text-emerald-900 mb-3">
+                    📥 Hasil permainan telah dicatat otomatis. Unduh file laporan lengkap dalam format Microsoft Excel (.xlsx) di bawah ini:
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <button onclick="exportCurrentResultToExcel()" class="bg-gradient-to-b from-emerald-500 to-emerald-700 hover:from-emerald-400 hover:to-emerald-600 text-white font-display font-bold text-base sm:text-lg px-6 py-3.5 rounded-2xl border-b-4 border-emerald-900 shadow-lg flex items-center gap-2 transition transform hover:-translate-y-0.5 cursor-pointer">
+                        <span>📊</span>
+                        <span>Unduh Hasil ke Excel (.xlsx)</span>
+                    </button>
+                    <button onclick="exportAllClassRecordsToExcel()" class="bg-gradient-to-b from-sky-500 to-sky-700 hover:from-sky-400 hover:to-sky-600 text-white font-display font-bold text-sm sm:text-base px-5 py-3.5 rounded-2xl border-b-4 border-sky-900 shadow-lg flex items-center gap-2 transition transform hover:-translate-y-0.5 cursor-pointer">
+                        <span>🗂️</span>
+                        <span>Unduh Rekap Semua Siswa (.xlsx)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Rincian Jawaban Singkat -->
+            <div class="text-left mb-6">
+                <h3 class="font-display text-lg font-bold text-amber-950 mb-2">📋 Rincian Jawaban Kamu:</h3>
+                <div id="res-review-list" class="max-h-52 overflow-y-auto custom-scroll space-y-2 pr-1">
+                    <!-- Diisi JS -->
+                </div>
+            </div>
+
+            <!-- Navigasi Ulang -->
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button onclick="openStudentModal()" class="wood-btn px-6 py-3 text-white font-display font-bold text-base sm:text-lg">
+                    🔄 Main Lagi (Siswa Baru)
+                </button>
+                <button onclick="goToMainMenu()" class="wood-btn px-6 py-3 text-white font-display font-bold text-base sm:text-lg">
+                    🏡 Kembali ke Menu Utama
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MODAL 1: INPUT IDENTITAS SISWA SEBELUM MULAI ================= -->
+    <div id="modal-student" class="hidden fixed inset-0 bg-black/65 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="game-card-panel modal-pop w-full max-w-md p-6 relative">
+            <button onclick="closeModal('modal-student')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-rose-100 text-rose-700 font-black hover:bg-rose-200">✖</button>
+            <div class="text-center mb-4">
+                <div class="text-4xl mb-1">🎒</div>
+                <h3 class="font-display text-2xl font-bold text-amber-950">Identitas Peserta Didik</h3>
+                <p class="text-xs sm:text-sm font-semibold text-amber-700">Isi nama dan kelas agar nilaimu tersimpan di laporan Excel!</p>
+            </div>
+
+            <form id="student-form" onsubmit="startGameWithStudent(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-extrabold uppercase text-amber-900 mb-1">Nama Lengkap Siswa</label>
+                    <input type="text" id="input-student-name" required placeholder="Contoh: Raka Pratama" class="w-full px-4 py-3 rounded-xl border-2 border-amber-300 focus:border-amber-600 focus:outline-none font-bold text-amber-950 bg-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold uppercase text-amber-900 mb-1">Kelas</label>
+                    <select id="input-student-class" required class="w-full px-4 py-3 rounded-xl border-2 border-amber-300 focus:border-amber-600 focus:outline-none font-bold text-amber-950 bg-white">
+                        <option value="X-1">Kelas X-1</option>
+                        <option value="X-2">Kelas X-2</option>
+                        <option value="X-3">Kelas X-3</option>
+                        <option value="X-4">Kelas X-4</option>
+                        <option value="X-5">Kelas X-5</option>
+                        <option value="X-6">Kelas X-6</option>
+                        <option value="X-7">Kelas X-7</option>
+                        <option value="X-8">Kelas X-8</option>
+                        <option value="X-9">Kelas X-9</option>
+                        <option value="X-10">Kelas X-10</option>
+                        <option value="X-11">Kelas X-11</option>
+                        <option value="X-12">Kelas X-12</option>
+                    </select>
+                </div>
+                <div class="bg-amber-100 border border-amber-300 rounded-xl p-3 text-xs font-bold text-amber-900 flex items-center gap-2">
+                    <span>💡</span>
+                    <span>Terdapat 14 studi kasus interaktif mengenai Proses Sosial Asosiatif dan Disosiatif.</span>
+                </div>
+                <button type="submit" class="wood-btn start-btn-pulse w-full py-3.5 text-white font-display text-xl font-bold tracking-wide">
+                    🚀 MULAI PETUALANGAN!
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL 2: INFORMASI TP, MATERI & VIDEO ================= -->
+    <div id="modal-info" class="hidden fixed inset-0 bg-black/65 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="game-card-panel modal-pop w-full max-w-3xl p-5 sm:p-7 relative max-h-[88vh] flex flex-col">
+            <button onclick="closeModal('modal-info')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-rose-100 text-rose-700 font-black hover:bg-rose-200">✖</button>
+
+            <!-- Tab Navigasi di Dalam Modal -->
+            <div class="flex flex-wrap gap-2 mb-4 pr-10">
+                <button id="tab-btn-tp" onclick="switchInfoTab('tp')" class="px-4 py-2 rounded-xl font-display font-bold text-sm sm:text-base transition">🎯 Tujuan Pembelajaran</button>
+                <button id="tab-btn-materi" onclick="switchInfoTab('materi')" class="px-4 py-2 rounded-xl font-display font-bold text-sm sm:text-base transition">📚 Materi Sosiologi</button>
+                <button id="tab-btn-video" onclick="switchInfoTab('video')" class="px-4 py-2 rounded-xl font-display font-bold text-sm sm:text-base transition">🎬 Simulasi Video</button>
+            </div>
+
+            <!-- Konten Scrollable -->
+            <div id="modal-info-body" class="overflow-y-auto custom-scroll pr-2 flex-1 text-amber-950">
+                <!-- Diisi dinamis oleh JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL 3: PETI HARTA KARUN MISI ================= -->
+    <div id="modal-treasure" class="hidden fixed inset-0 bg-black/65 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="game-card-panel modal-pop w-full max-w-lg p-6 text-center relative">
+            <button onclick="closeModal('modal-treasure')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-rose-100 text-rose-700 font-black hover:bg-rose-200">✖</button>
+            <div class="text-5xl mb-2">🎁✨</div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-amber-950">
+                Tebak Relasi: Asosiatif & Disosiatif
+            </h3>
+            <p class="text-xs sm:text-sm font-bold text-amber-800 mt-2 leading-relaxed">
+                Selamat datang di tantangan harta karun Sosiologi! Kamu akan menguji kemampuanmu membedakan interaksi sosial yang mengarah pada persatuan (<b>Asosiatif</b>) dan perpecahan/persaingan (<b>Disosiatif</b>).
+            </p>
+            <div class="grid grid-cols-2 gap-3 my-4 text-left text-xs font-bold">
+                <div class="bg-emerald-100 border border-emerald-400 p-3 rounded-xl text-emerald-950">
+                    <div class="font-display text-sm font-bold text-emerald-800 mb-1">🤝 4 Bentuk Asosiatif:</div>
+                    <ul class="list-disc pl-4 space-y-0.5">
+                        <li>Kerja Sama (Cooperation)</li>
+                        <li>Akomodasi (Accommodation)</li>
+                        <li>Asimilasi (Assimilation)</li>
+                        <li>Akulturasi (Acculturation)</li>
+                    </ul>
+                </div>
+                <div class="bg-rose-100 border border-rose-400 p-3 rounded-xl text-rose-950">
+                    <div class="font-display text-sm font-bold text-rose-800 mb-1">⚡ 3 Bentuk Disosiatif:</div>
+                    <ul class="list-disc pl-4 space-y-0.5">
+                        <li>Persaingan (Competition)</li>
+                        <li>Kontravensi (Contravention)</li>
+                        <li>Pertentangan / Konflik</li>
+                    </ul>
+                </div>
+            </div>
+            <button onclick="closeModal('modal-treasure'); openStudentModal();" class="wood-btn start-btn-pulse w-full py-3 text-white font-display text-lg font-bold">
+                🏆 Klaim Misi & Mulai Bermain!
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= MODAL 4: REKAP NILAI EXCEL KELAS ================= -->
+    <div id="modal-records" class="hidden fixed inset-0 bg-black/65 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="game-card-panel modal-pop w-full max-w-2xl p-6 relative max-h-[85vh] flex flex-col">
+            <button onclick="closeModal('modal-records')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-rose-100 text-rose-700 font-black hover:bg-rose-200">✖</button>
+            <h3 class="font-display text-2xl font-bold text-amber-950 mb-1">📊 Rekap Nilai Siswa (Tersimpan di Browser)</h3>
+            <p class="text-xs font-bold text-amber-700 mb-4">Guru dapat mengunduh seluruh hasil pengerjaan siswa dalam 1 file Excel (.xlsx).</p>
+
+            <div id="records-table-container" class="overflow-y-auto custom-scroll flex-1 border-2 border-amber-200 rounded-xl bg-white p-2 mb-4">
+                <!-- Diisi JS -->
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <button onclick="clearSavedRecords()" class="px-4 py-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-xs sm:text-sm border border-rose-300">
+                    🗑️ Hapus Riwayat
+                </button>
+                <button onclick="exportAllClassRecordsToExcel()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-sm sm:text-base px-5 py-2.5 rounded-xl shadow flex items-center gap-2">
+                    <span>📥</span>
+                    <span>Unduh Semua ke Excel (.xlsx)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= NOTIFIKASI TOAST CUSTOM (PENGGANTI ALERT) ================= -->
+    <div id="toast-notification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-amber-950 text-amber-100 border-2 border-amber-400 px-5 py-3 rounded-2xl shadow-2xl font-bold text-xs sm:text-sm flex items-center gap-2">
+        <span id="toast-icon">🔔</span>
+        <span id="toast-message">Pesan notifikasi</span>
+    </div>
+
+    <!-- ================= JAVASCRIPT LOGIKA GAME, AUDIO & EKSPOR EXCEL ================= -->
+    <script>
+        /* =========================================================================
+           1. SISTEM EFEK SUARA SINTESIS (WEB AUDIO API - TANPA URL EKSTERNAL)
+           ========================================================================= */
+        let audioCtx = null;
+        let soundEnabled = true;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'click') {
+                    // Suara ketukan kayu hangat
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(320, now);
+                    osc.frequency.exponentialRampToValueAtTime(110, now + 0.08);
+                    gain.gain.setValueAtTime(0.25, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+                    osc.start(now);
+                    osc.stop(now + 0.08);
+                } else if (type === 'correct') {
+                    // Koin emas / nada naik ceria
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.09); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.18); // G5
+                    gain.gain.setValueAtTime(0.25, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'wrong') {
+                    // Nada rendah lembut
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(200, now);
+                    osc.frequency.linearRampToValueAtTime(135, now + 0.25);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
+                    osc.start(now);
+                    osc.stop(now + 0.28);
+                } else if (type === 'win') {
+                    // Fanfare kemenangan
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, i) => {
+                        const o = audioCtx.createOscillator();
+                        const g = audioCtx.createGain();
+                        o.type = 'triangle';
+                        o.connect(g);
+                        g.connect(audioCtx.destination);
+                        o.frequency.setValueAtTime(freq, now + i * 0.12);
+                        g.gain.setValueAtTime(0.25, now + i * 0.12);
+                        g.gain.exponentialRampToValueAtTime(0.01, now + i * 0.12 + 0.35);
+                        o.start(now + i * 0.12);
+                        o.stop(now + i * 0.12 + 0.35);
+                    });
+                }
+            } catch (e) {
+                console.warn('Audio tidak tersedia:', e);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) playSound('click');
+            showToast(soundEnabled ? 'Efek suara diaktifkan' : 'Efek suara dimatikan', soundEnabled ? '🔊' : '🔇');
+        }
+
+        /* =========================================================================
+           2. PARTIKEL KUNANG-KUNANG / CAHAYA HUTAN TROPIS
+           ========================================================================= */
+        function createFireflies() {
+            const container = document.getElementById('fireflies-container');
+            for (let i = 0; i < 22; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'firefly';
+                const size = Math.random() * 7 + 4;
+                dot.style.width = size + 'px';
+                dot.style.height = size + 'px';
+                dot.style.left = Math.random() * 100 + '%';
+                dot.style.top = (Math.random() * 80 + 15) + '%';
+                dot.style.animationDuration = (Math.random() * 7 + 6) + 's';
+                dot.style.animationDelay = (Math.random() * 6) + 's';
+                container.appendChild(dot);
+            }
+        }
+
+        /* =========================================================================
+           3. BANK SOAL STUDI KASUS SOSIOLOGI KELAS X (14 SOAL LENGKAP)
+           ========================================================================= */
+        const QUESTION_BANK = [
+            {
+                id: 1,
+                category: "Asosiatif",
+                emoji: "🤝",
+                scenario: "Warga Desa Sukamaju bersama-sama membersihkan saluran irigasi dan memperbaiki jembatan kayu yang rusak akibat banjir bandang agar aktivitas pertanian kembali lancar.",
+                options: [
+                    "Kerja Sama (Cooperation) - Asosiatif",
+                    "Persaingan (Competition) - Disosiatif",
+                    "Kontravensi (Contravention) - Disosiatif",
+                    "Akomodasi (Accommodation) - Asosiatif"
+                ],
+                correctIndex: 0,
+                explanation: "Gotong royong memperbaiki jembatan merupakan bentuk Kerja Sama (Cooperation), yaitu usaha bersama antarindividu atau kelompok untuk mencapai tujuan bersama dalam proses sosial asosiatif."
+            },
+            {
+                id: 2,
+                category: "Asosiatif",
+                emoji: "⚖️",
+                scenario: "Dua kelompok suporter sepak bola yang sempat bersitegang akhirnya sepakat berdamai setelah difasilitasi oleh pihak kepolisian dan tokoh masyarakat sebagai penengah yang netral.",
+                options: [
+                    "Asimilasi (Assimilation) - Asosiatif",
+                    "Akomodasi (Mediasi) - Asosiatif",
+                    "Pertentangan (Konflik) - Disosiatif",
+                    "Kontravensi (Contravention) - Disosiatif"
+                ],
+                correctIndex: 1,
+                explanation: "Upaya meredakan pertentangan dengan menghadirkan pihak ketiga yang netral sebagai penasihat disebut Mediasi, yang merupakan salah satu bentuk Akomodasi dalam proses asosiatif."
+            },
+            {
+                id: 3,
+                category: "Asosiatif",
+                emoji: "🕌",
+                scenario: "Bangunan Masjid Menara Kudus di Jawa Tengah memiliki arsitektur yang memadukan budaya Hindu-Jawa (bentuk menara seperti candi) dengan nilai-nilai ajaran Islam tanpa menghilangkan ciri khas masing-masing.",
+                options: [
+                    "Asimilasi (Assimilation) - Asosiatif",
+                    "Akulturasi (Acculturation) - Asosiatif",
+                    "Persaingan (Competition) - Disosiatif",
+                    "Kerja Sama (Kooptasi) - Asosiatif"
+                ],
+                correctIndex: 1,
+                explanation: "Akulturasi adalah perpaduan dua kebudayaan atau lebih yang menghasilkan kebudayaan baru tanpa menghilangkan unsur-unsur asli dari kebudayaan pembentuknya."
+            },
+            {
+                id: 4,
+                category: "Asosiatif",
+                emoji: "🎶",
+                scenario: "Perkawinan campur (amalgamasi) dan interaksi intensif antaretnis di suatu kota melahirkan musik dan dialek bahasa pergaulan baru sehingga batas-batas perbedaan budaya lama melebur menjadi satu.",
+                options: [
+                    "Asimilasi (Assimilation) - Asosiatif",
+                    "Kontravensi (Contravention) - Disosiatif",
+                    "Akomodasi (Ajudikasi) - Asosiatif",
+                    "Persaingan (Competition) - Disosiatif"
+                ],
+                correctIndex: 0,
+                explanation: "Asimilasi ditandai dengan usaha mengurangi perbedaan antarindividu/kelompok sehingga menghasilkan kebudayaan baru yang meleburkan ciri khas budaya lama."
+            },
+            {
+                id: 5,
+                category: "Disosiatif",
+                emoji: "🏆",
+                scenario: "Para siswa kelas X SMA Nusantara belajar dengan giat dan mengikuti seleksi olimpiade sains secara sportif untuk memperebutkan medali emas tingkat nasional tanpa saling menjatuhkan.",
+                options: [
+                    "Pertentangan (Konflik) - Disosiatif",
+                    "Persaingan (Competition) - Disosiatif",
+                    "Kerja Sama (Koalisi) - Asosiatif",
+                    "Kontravensi (Contravention) - Disosiatif"
+                ],
+                correctIndex: 1,
+                explanation: "Persaingan (Competition) adalah proses sosial disosiatif di mana individu atau kelompok berlomba mencapai tujuan/prestasi terbatas secara sportif tanpa ancaman atau kekerasan."
+            },
+            {
+                id: 6,
+                category: "Disosiatif",
+                emoji: "🤫",
+                scenario: "Seorang anggota rapat secara diam-diam menyebarkan desas-desus (rumor) dan menghasut anggota lain agar menolak program kerja ketua panitia karena merasa tidak suka secara pribadi.",
+                options: [
+                    "Kontravensi (Contravention) - Disosiatif",
+                    "Persaingan (Competition) - Disosiatif",
+                    "Akomodasi (Kompromi) - Asosiatif",
+                    "Akulturasi (Acculturation) - Asosiatif"
+                ],
+                correctIndex: 0,
+                explanation: "Kontravensi berada di antara persaingan dan konflik, ditandai dengan sikap tidak senang yang tersembunyi seperti menyebar fitnah, desas-desus, hasutan, atau penolakan diam-diam."
+            },
+            {
+                id: 7,
+                category: "Disosiatif",
+                emoji: "💥",
+                scenario: "Sengketa batas lahan perkebunan antara dua perusahaan memicu aksi saling serang dan perusakan fasilitas di lapangan karena masing-masing pihak berusaha menyingkirkan lawannya.",
+                options: [
+                    "Akomodasi (Arbitrase) - Asosiatif",
+                    "Persaingan (Competition) - Disosiatif",
+                    "Pertentangan / Konflik - Disosiatif",
+                    "Kerja Sama (Joint Venture) - Asosiatif"
+                ],
+                correctIndex: 2,
+                explanation: "Pertentangan atau Konflik adalah proses sosial disosiatif ketika pihak yang berinteraksi berusaha memenuhi tujuannya dengan jalan menentang pihak lawan disertai ancaman atau kekerasan."
+            },
+            {
+                id: 8,
+                category: "Asosiatif",
+                emoji: "🤝",
+                scenario: "Dua perusahaan teknologi lokal bergabung membentuk usaha patungan (joint venture) untuk mengembangkan aplikasi pendidikan gratis bagi pelajar di daerah terpencil.",
+                options: [
+                    "Kerja Sama (Joint Venture) - Asosiatif",
+                    "Kontravensi (Contravention) - Disosiatif",
+                    "Pertentangan (Konflik) - Disosiatif",
+                    "Asimilasi (Assimilation) - Asosiatif"
+                ],
+                correctIndex: 0,
+                explanation: "Joint Venture merupakan bentuk Kerja Sama (proses sosial asosiatif) dalam pengusahaan proyek-proyek tertentu secara bersama untuk meraih manfaat bersama."
+            },
+            {
+                id: 9,
+                category: "Asosiatif",
+                emoji: "🏛️",
+                scenario: "Penyelesaian sengketa hak cipta lagu antara dua musisi akhirnya diputuskan melalui jalur pengadilan negeri agar memiliki kekuatan hukum yang mengikat kedua belah pihak.",
+                options: [
+                    "Akomodasi (Ajudikasi) - Asosiatif",
+                    "Kontravensi (Contravention) - Disosiatif",
+                    "Akulturasi (Acculturation) - Asosiatif",
+                    "Persaingan (Competition) - Disosiatif"
+                ],
+                correctIndex: 0,
+                explanation: "Ajudikasi adalah cara penyelesaian konflik atau perkara melalui lembaga peradilan (pengadilan) yang merupakan bentuk Akomodasi dalam proses asosiatif."
+            },
+            {
+                id: 10,
+                category: "Asosiatif",
+                emoji: "🤲",
+                scenario: "Dalam musyawarah OSIS, pengurus kelas X dan kelas XI yang awalnya berbeda pendapat tentang jadwal pentas seni akhirnya saling mengurangi tuntutan agar tercapai kesepakatan bersama.",
+                options: [
+                    "Akomodasi (Kompromi) - Asosiatif",
+                    "Pertentangan (Konflik) - Disosiatif",
+                    "Persaingan (Competition) - Disosiatif",
+                    "Kontravensi (Contravention) - Disosiatif"
+                ],
+                correctIndex: 0,
+                explanation: "Kompromi adalah bentuk Akomodasi di mana pihak-pihak yang terlibat saling mengurangi tuntutannya sehingga tercapai suatu penyelesaian bersama."
+            },
+            {
+                id: 11,
+                category: "Disosiatif",
+                emoji: "🏪",
+                scenario: "Beberapa kedai kopi di sekitar kampus berlomba-lomba meningkatkan kualitas rasa, kenyamanan tempat, dan promo harga untuk menarik perhatian pelanggan.",
+                options: [
+                    "Persaingan Ekonomi (Disosiatif)",
+                    "Asimilasi Budaya (Asosiatif)",
+                    "Akomodasi Toleransi (Asosiatif)",
+                    "Kerja Sama Kooptasi (Asosiatif)"
+                ],
+                correctIndex: 0,
+                explanation: "Kompetisi antarpelaku usaha untuk menarik konsumen melalui peningkatan kualitas tanpa tindakan merusak termasuk Persaingan (proses disosiatif)."
+            },
+            {
+                id: 12,
+                category: "Disosiatif",
+                emoji: "🚫",
+                scenario: "Sebuah kelompok menolak kebijakan baru secara diam-diam dengan melakukan aksi mogok kerja pasif dan memperlambat penyelesaian tugas tanpa menyatakan protes secara terbuka.",
+                options: [
+                    "Kontravensi (Contravention) - Disosiatif",
+                    "Akulturasi (Acculturation) - Asosiatif",
+                    "Kerja Sama (Bergaining) - Asosiatif",
+                    "Akomodasi (Konsiliasi) - Asosiatif"
+                ],
+                correctIndex: 0,
+                explanation: "Penolakan tersembunyi, sabotase halus, atau perbuatan menghalang-halangi secara tidak langsung merupakan ciri khas Kontravensi (proses disosiatif)."
+            },
+            {
+                id: 13,
+                category: "Asosiatif",
+                emoji: "🎭",
+                scenario: "Pertunjukan kesenian Betawi 'Ondel-ondel' dan musik 'Tanjidor' memperlihatkan perpaduan unsur budaya lokal Betawi, Tionghoa, dan Eropa yang harmonis hingga kini.",
+                options: [
+                    "Akulturasi (Acculturation) - Asosiatif",
+                    "Pertentangan (Konflik) - Disosiatif",
+                    "Persaingan (Competition) - Disosiatif",
+                    "Kontravensi (Contravention) - Disosiatif"
+                ],
+                correctIndex: 0,
+                explanation: "Percampuran berbagai unsur budaya asing ke dalam budaya lokal yang diterima tanpa menghilangkan kepribadian budaya asli adalah Akulturasi (proses asosiatif)."
+            },
+            {
+                id: 14,
+                category: "Asosiatif",
+                emoji: "🕊️",
+                scenario: "Penduduk di sebuah perumahan yang memiliki beragam latar belakang agama dan suku saling menghormati serta menjaga ketenangan saat tetangganya merayakan hari besar keagamaan.",
+                options: [
+                    "Akomodasi (Toleransi) - Asosiatif",
+                    "Kontravensi (Contravention) - Disosiatif",
+                    "Persaingan (Competition) - Disosiatif",
+                    "Pertentangan (Konflik) - Disosiatif"
+                ],
+                correctIndex: 0,
+                explanation: "Toleransi merupakan bentuk Akomodasi tanpa persetujuan formal yang timbul secara tidak sadar untuk menghargai perbedaan demi menjaga kerukunan (asosiatif)."
+            }
+        ];
+
+        /* =========================================================================
+           4. KONTEN MODAL TP, MATERI & SIMULASI VIDEO
+           ========================================================================= */
+        const INFO_CONTENT = {
+            tp: `
+                <div class="space-y-4">
+                    <div class="bg-amber-100 border-2 border-amber-300 rounded-2xl p-4">
+                        <h4 class="font-display text-xl font-bold text-amber-950 mb-1">🎯 Capaian & Tujuan Pembelajaran Sosiologi Kelas X</h4>
+                        <p class="text-xs sm:text-sm font-semibold text-amber-800">Fase E • Elemen Pemahaman Konsep Interaksi Sosial</p>
+                    </div>
+                    <div class="space-y-3 text-sm font-semibold">
+                        <div class="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-amber-200 shadow-sm">
+                            <span class="bg-emerald-500 text-white font-display font-bold w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0">1</span>
+                            <p>Peserta didik mampu <b>mengidentifikasi dan membedakan</b> bentuk proses sosial asosiatif dan proses sosial disosiatif dalam kehidupan bermasyarakat.</p>
+                        </div>
+                        <div class="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-amber-200 shadow-sm">
+                            <span class="bg-emerald-500 text-white font-display font-bold w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0">2</span>
+                            <p>Peserta didik mampu <b>menganalisis contoh nyata</b> kerja sama, akomodasi, asimilasi, akulturasi, persaingan, kontravensi, dan pertentangan (konflik) di lingkungan sekitar.</p>
+                        </div>
+                        <div class="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-amber-200 shadow-sm">
+                            <span class="bg-emerald-500 text-white font-display font-bold w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0">3</span>
+                            <p>Peserta didik mampu <b>menumbuhkan sikap toleransi, gotong royong, dan penyelesaian konflik secara damai</b> dalam masyarakat multikultural.</p>
+                        </div>
+                    </div>
+                </div>
+            `,
+            materi: `
+                <div class="space-y-4 text-sm">
+                    <div class="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-4">
+                        <h4 class="font-display text-xl font-bold text-emerald-900 mb-2">🤝 1. Proses Sosial Asosiatif (Mengarah pada Persatuan)</h4>
+                        <p class="font-semibold text-emerald-950 mb-3">Interaksi sosial yang memperkuat solidaritas, kerja sama, dan integrasi sosial dalam masyarakat:</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div class="bg-white p-3 rounded-xl border border-emerald-200">
+                                <div class="font-display font-bold text-emerald-700">a. Kerja Sama (Cooperation)</div>
+                                <p class="text-xs font-semibold mt-1">Usaha bersama antarindividu/kelompok untuk mencapai tujuan bersama (Contoh: gotong royong, bargaining, kooptasi, koalisi, joint venture).</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-emerald-200">
+                                <div class="font-display font-bold text-emerald-700">b. Akomodasi (Accommodation)</div>
+                                <p class="text-xs font-semibold mt-1">Upaya meredakan pertentangan untuk mencapai kestabilan (Contoh: mediasi, arbitrase, kompromi, toleransi, ajudikasi, konsiliasi).</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-emerald-200">
+                                <div class="font-display font-bold text-emerald-700">c. Asimilasi (Assimilation)</div>
+                                <p class="text-xs font-semibold mt-1">Peleburan dua kebudayaan berbeda menjadi satu kebudayaan baru sehingga ciri khas budaya lama menghilang.</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-emerald-200">
+                                <div class="font-display font-bold text-emerald-700">d. Akulturasi (Acculturation)</div>
+                                <p class="text-xs font-semibold mt-1">Perpaduan dua unsur kebudayaan atau lebih yang menghasilkan budaya baru tanpa menghilangkan kepribadian budaya asli.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-rose-50 border-2 border-rose-400 rounded-2xl p-4">
+                        <h4 class="font-display text-xl font-bold text-rose-900 mb-2">⚡ 2. Proses Sosial Disosiatif (Mengarah pada Perpecahan/Persaingan)</h4>
+                        <p class="font-semibold text-rose-950 mb-3">Interaksi sosial yang berfokus pada perjuangan melawan individu atau kelompok lain untuk mencapai tujuan tertentu:</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <div class="bg-white p-3 rounded-xl border border-rose-200">
+                                <div class="font-display font-bold text-rose-700">a. Persaingan (Competition)</div>
+                                <p class="text-xs font-semibold mt-1">Perjuangan memperebutkan sesuatu yang terbatas secara sportif tanpa ancaman atau kekerasan (Contoh: lomba olimpiade, kompetisi bisnis sehat).</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-rose-200">
+                                <div class="font-display font-bold text-rose-700">b. Kontravensi</div>
+                                <p class="text-xs font-semibold mt-1">Sikap menentang secara tersembunyi (tidak terbuka) seperti fitnah, hasutan, desas-desus, penolakan diam-diam, atau sabotase.</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-rose-200">
+                                <div class="font-display font-bold text-rose-700">c. Pertentangan / Konflik</div>
+                                <p class="text-xs font-semibold mt-1">Usaha menyingkirkan pihak lawan secara terbuka yang sering disertai ancaman, bentrokan fisik, atau kekerasan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+            video: `
+                <div class="space-y-4">
+                    <div class="bg-sky-100 border-2 border-sky-400 rounded-2xl p-4 text-center">
+                        <h4 class="font-display text-xl font-bold text-sky-950">🎬 Simulasi Visual Animasi Konsep Sosiologi</h4>
+                        <p class="text-xs sm:text-sm font-semibold text-sky-800 mt-1">Klik salah satu skenario animasi interaktif di bawah untuk melihat perbedaan alur interaksi sosial:</p>
+                    </div>
+
+                    <!-- Layar Simulasi Animasi Interaktif Built-in (100% Offline Ready) -->
+                    <div class="bg-gradient-to-b from-sky-200 via-emerald-100 to-emerald-300 border-4 border-amber-800 rounded-2xl p-5 text-center shadow-inner">
+                        <div id="sim-stage-title" class="font-display text-lg sm:text-xl font-bold text-amber-950 mb-1">
+                            Simulasi 1: Gotong Royong (Proses Asosiatif)
+                        </div>
+                        <div id="sim-stage-visual" class="text-5xl sm:text-6xl my-4 animate-bounce">
+                            🧑‍🤝‍🧑 🧱 🏡
+                        </div>
+                        <p id="sim-stage-desc" class="bg-white/90 rounded-xl p-3 text-xs sm:text-sm font-bold text-amber-950 max-w-xl mx-auto shadow">
+                            Dua warga saling membantu mengangkat batu bata untuk membangun pos kamling desa. Interaksi ini mempererat solidaritas sosial (Asosiatif - Kerja Sama).
+                        </p>
+                        <div class="flex flex-wrap justify-center gap-2 mt-4">
+                            <button onclick="playSimScene(1)" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs sm:text-sm shadow hover:bg-emerald-700">1. Kerja Sama</button>
+                            <button onclick="playSimScene(2)" class="px-3.5 py-2 rounded-xl bg-teal-600 text-white font-bold text-xs sm:text-sm shadow hover:bg-teal-700">2. Akulturasi</button>
+                            <button onclick="playSimScene(3)" class="px-3.5 py-2 rounded-xl bg-amber-600 text-white font-bold text-xs sm:text-sm shadow hover:bg-amber-700">3. Persaingan</button>
+                            <button onclick="playSimScene(4)" class="px-3.5 py-2 rounded-xl bg-rose-600 text-white font-bold text-xs sm:text-sm shadow hover:bg-rose-700">4. Kontravensi</button>
+                        </div>
+                    </div>
+                </div>
+            `
+        };
+
+        function playSimScene(num) {
+            playSound('click');
+            const title = document.getElementById('sim-stage-title');
+            const visual = document.getElementById('sim-stage-visual');
+            const desc = document.getElementById('sim-stage-desc');
+
+            if (num === 1) {
+                title.textContent = "Simulasi 1: Gotong Royong (Asosiatif - Kerja Sama)";
+                visual.textContent = "🧑‍🤝‍🧑 🧱 🏡";
+                desc.textContent = "Dua warga saling membantu mengangkat batu bata membangun pos kamling desa. Interaksi ini mempererat persatuan dan tujuan bersama.";
+            } else if (num === 2) {
+                title.textContent = "Simulasi 2: Perpaduan Budaya (Asosiatif - Akulturasi)";
+                visual.textContent = "🕌 + 🏯 ➡️ 🕌✨";
+                desc.textContent = "Dua unsur budaya berbeda berpadu menciptakan harmoni arsitektur dan seni baru tanpa menghilangkan jati diri budaya aslinya.";
+            } else if (num === 3) {
+                title.textContent = "Simulasi 3: Olimpiade Sains (Disosiatif - Persaingan)";
+                visual.textContent = "🏃‍♂️💨 🏆 🏃‍♀️💨";
+                desc.textContent = "Dua pelajar berlomba meraih juara pertama secara sportif dan jujur tanpa saling menjatuhkan atau menggunakan kekerasan.";
+            } else if (num === 4) {
+                title.textContent = "Simulasi 4: Bisik-Bisik Rumor (Disosiatif - Kontravensi)";
+                visual.textContent = "🗣️💬 😒 🚶‍♂️";
+                desc.textContent = "Ketidaksukaan yang disembunyikan diwujudkan lewat gosip dan hasutan diam-diam untuk menghambat pihak lain.";
+            }
+        }
+
+        /* =========================================================================
+           5. STATE PERMAINAN & LOGIKA GAMEPLAY
+           ========================================================================= */
+        let currentStudent = { name: '', className: '' };
+        let questions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let correctCount = 0;
+        let wrongCount = 0;
+        let streak = 0;
+        let answerHistory = [];
+        let isAnswered = false;
+        let latestCompletedRecord = null;
+
+        const STORAGE_KEY = 'tebak_relasi_sosiologi_records_v1';
+
+        function getSavedRecords() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveRecordToStorage(record) {
+            const list = getSavedRecords();
+            list.push(record);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+            updateSavedBadge();
+        }
+
+        function updateSavedBadge() {
+            const badge = document.getElementById('saved-count-badge');
+            if (badge) badge.textContent = getSavedRecords().length;
+        }
+
+        /* Navigasi Layar & Modal */
+        function showScreen(screenId) {
+            ['screen-main-menu', 'screen-game', 'screen-result'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+        }
+
+        function openModal(id) {
+            playSound('click');
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            playSound('click');
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function openStudentModal() {
+            openModal('modal-student');
+            setTimeout(() => document.getElementById('input-student-name').focus(), 120);
+        }
+
+        function openTreasureModal() {
+            openModal('modal-treasure');
+        }
+
+        function openInfoModal(tab) {
+            openModal('modal-info');
+            switchInfoTab(tab);
+        }
+
+        function switchInfoTab(tab) {
+            playSound('click');
+            ['tp', 'materi', 'video'].forEach(t => {
+                const btn = document.getElementById('tab-btn-' + t);
+                if (t === tab) {
+                    btn.className = 'px-4 py-2 rounded-xl font-display font-bold text-sm sm:text-base bg-amber-700 text-white shadow';
+                } else {
+                    btn.className = 'px-4 py-2 rounded-xl font-display font-bold text-sm sm:text-base bg-amber-200 text-amber-900 hover:bg-amber-300';
+                }
+            });
+            document.getElementById('modal-info-body').innerHTML = INFO_CONTENT[tab];
+        }
+
+        function goToMainMenu() {
+            playSound('click');
+            showScreen('screen-main-menu');
+        }
+
+        function confirmQuitGame() {
+            playSound('click');
+            showScreen('screen-main-menu');
+            showToast('Permainan dijeda, kembali ke Menu Utama', '🏡');
+        }
+
+        /* Memulai Permainan */
+        function startGameWithStudent(e) {
+            e.preventDefault();
+            const nameVal = document.getElementById('input-student-name').value.trim();
+            const classVal = document.getElementById('input-student-class').value;
+
+            if (!nameVal) {
+                showToast('Silakan masukkan nama lengkap terlebih dahulu!', '⚠️');
+                return;
+            }
+
+            currentStudent = { name: nameVal, className: classVal };
+            closeModal('modal-student');
+
+            // Acak urutan soal agar variatif setiap siswa bermain
+            questions = [...QUESTION_BANK].sort(() => Math.random() - 0.5);
+            currentIndex = 0;
+            score = 0;
+            correctCount = 0;
+            wrongCount = 0;
+            streak = 0;
+            answerHistory = [];
+
+            document.getElementById('hud-player-name').textContent = currentStudent.name;
+            document.getElementById('hud-player-class').textContent = 'Kelas ' + currentStudent.className;
+            document.getElementById('hud-q-total').textContent = questions.length;
+
+            showScreen('screen-game');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            isAnswered = false;
+            const q = questions[currentIndex];
+
+            document.getElementById('hud-q-num').textContent = currentIndex + 1;
+            document.getElementById('hud-score').textContent = score;
+            document.getElementById('game-progress-bar').style.width = (((currentIndex) / questions.length) * 100) + '%';
+
+            const streakBadge = document.getElementById('hud-streak-badge');
+            if (streak >= 2) {
+                streakBadge.classList.remove('hidden');
+                document.getElementById('hud-streak').textContent = streak;
+            } else {
+                streakBadge.classList.add('hidden');
+            }
+
+            document.getElementById('q-emoji-illustration').textContent = q.emoji;
+            document.getElementById('q-scenario-text').textContent = q.scenario;
+            document.getElementById('feedback-box').classList.add('hidden');
+
+            const optContainer = document.getElementById('options-container');
+            optContainer.innerHTML = '';
+
+            const letters = ['A', 'B', 'C', 'D'];
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn p-3.5 sm:p-4 text-left flex items-center gap-3 font-bold text-sm sm:text-base text-amber-950 shadow-sm';
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-xl bg-amber-500 text-white font-display font-bold flex items-center justify-center flex-shrink-0 shadow-sm">
+                        ${letters[idx]}
+                    </span>
+                    <span class="flex-1 leading-snug">${optText}</span>
+                `;
+                btn.onclick = () => handleAnswer(idx, btn);
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(selectedIndex, clickedBtn) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = questions[currentIndex];
+            const isCorrect = selectedIndex === q.correctIndex;
+            const allButtons = document.querySelectorAll('#options-container .option-btn');
+
+            allButtons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === q.correctIndex) {
+                    btn.classList.add('correct');
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('wrong');
+                }
+            });
+
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackExp = document.getElementById('feedback-explanation');
+
+            if (isCorrect) {
+                playSound('correct');
+                streak++;
+                correctCount++;
+                // Skor proporsional skala 100
+                score = Math.round((correctCount / questions.length) * 100);
+
+                feedbackBox.className = 'mt-5 p-4 rounded-2xl border-2 bg-emerald-50 border-emerald-500 text-emerald-950 modal-pop';
+                feedbackIcon.textContent = '🌟';
+                feedbackTitle.textContent = streak >= 3 ? `Hebat! Jawaban Benar (Combo x${streak} 🔥)` : 'Tepat Sekali! Jawaban Benar!';
+            } else {
+                playSound('wrong');
+                streak = 0;
+                wrongCount++;
+
+                feedbackBox.className = 'mt-5 p-4 rounded-2xl border-2 bg-rose-50 border-rose-500 text-rose-950 modal-pop';
+                feedbackIcon.textContent = '💡';
+                feedbackTitle.textContent = 'Kurang Tepat! Mari Pelajari Konsepnya:';
+            }
+
+            feedbackExp.textContent = q.explanation;
+            document.getElementById('hud-score').textContent = score;
+
+            const nextBtn = document.getElementById('btn-next-question');
+            if (currentIndex === questions.length - 1) {
+                nextBtn.innerHTML = '<span>Lihat Hasil & Unduh Excel</span> <span>🏆</span>';
+            } else {
+                nextBtn.innerHTML = '<span>Lanjut Soal Berikutnya</span> <span>➡️</span>';
+            }
+
+            // Simpan log jawaban siswa
+            answerHistory.push({
+                no: currentIndex + 1,
+                scenario: q.scenario,
+                studentAnswer: q.options[selectedIndex],
+                correctAnswer: q.options[q.correctIndex],
+                status: isCorrect ? 'BENAR' : 'SALAH'
+            });
+        }
+
+        function nextQuestion() {
+            playSound('click');
+            currentIndex++;
+            if (currentIndex < questions.length) {
+                renderQuestion();
+            } else {
+                finishGame();
+            }
+        }
+
+        function getGradePredicate(val) {
+            if (val >= 90) return 'Sangat Baik (A)';
+            if (val >= 80) return 'Baik (B)';
+            if (val >= 70) return 'Cukup (C)';
+            return 'Perlu Bimbingan (D)';
+        }
+
+        function finishGame() {
+            playSound('win');
+            document.getElementById('game-progress-bar').style.width = '100%';
+
+            const now = new Date();
+            const timestamp = now.toLocaleDateString('id-ID', {
+                day: '2-digit', month: '2-digit', year: 'numeric'
+            }) + ' ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+
+            const predicate = getGradePredicate(score);
+
+            latestCompletedRecord = {
+                nama: currentStudent.name,
+                kelas: currentStudent.className,
+                waktu: timestamp,
+                skor: score,
+                benar: correctCount,
+                salah: wrongCount,
+                totalSoal: questions.length,
+                predikat: predicate,
+                rincian: answerHistory
+            };
+
+            saveRecordToStorage(latestCompletedRecord);
+
+            // Tampilkan di Layar Hasil
+            document.getElementById('res-student-name').textContent = currentStudent.name;
+            document.getElementById('res-student-class').textContent = 'Kelas ' + currentStudent.className + ' • ' + timestamp;
+            document.getElementById('res-score').textContent = score;
+            document.getElementById('res-correct').textContent = correctCount;
+            document.getElementById('res-wrong').textContent = wrongCount;
+            document.getElementById('res-grade').textContent = predicate;
+
+            const reviewList = document.getElementById('res-review-list');
+            reviewList.innerHTML = answerHistory.map(item => `
+                <div class="p-3 rounded-xl border ${item.status === 'BENAR' ? 'bg-emerald-50 border-emerald-300' : 'bg-rose-50 border-rose-300'} text-xs sm:text-sm">
+                    <div class="flex items-center justify-between font-extrabold mb-1">
+                        <span>Soal #${item.no}</span>
+                        <span class="${item.status === 'BENAR' ? 'text-emerald-700' : 'text-rose-700'}">${item.status === 'BENAR' ? '✅ BENAR' : '❌ SALAH'}</span>
+                    </div>
+                    <p class="text-amber-950 font-semibold line-clamp-2 mb-1">${item.scenario}</p>
+                    <div class="text-xs font-bold text-slate-700">Jawabanmu: <span class="underline">${item.studentAnswer}</span></div>
+                    ${item.status === 'SALAH' ? `<div class="text-xs font-bold text-emerald-800">Kunci: ${item.correctAnswer}</div>` : ''}
+                </div>
+            `).join('');
+
+            showScreen('screen-result');
+        }
+
+        /* =========================================================================
+           6. EKSPOR HASIL PERMAINAN KE FILE EXCEL (.XLSX) DENGAN SHEETJS
+           ========================================================================= */
+        function exportCurrentResultToExcel() {
+            playSound('click');
+            if (!latestCompletedRecord) {
+                showToast('Belum ada hasil permainan yang selesai.', '⚠️');
+                return;
+            }
+
+            const rec = latestCompletedRecord;
+            const fileName = `Hasil_Sosiologi_${rec.nama.replace(/\s+/g, '_')}_${rec.kelas}.xlsx`;
+
+            if (typeof XLSX !== 'undefined') {
+                const wb = XLSX.utils.book_new();
+
+                // Sheet 1: Ringkasan Nilai Siswa
+                const summaryData = [
+                    ["LAPORAN HASIL GAME EDUKASI SOSIOLOGI KELAS X"],
+                    ["Materi: Proses Sosial Asosiatif dan Disosiatif"],
+                    [],
+                    ["Nama Lengkap Siswa", rec.nama],
+                    ["Kelas", rec.kelas],
+                    ["Waktu Pengerjaan", rec.waktu],
+                    ["Jumlah Soal", rec.totalSoal],
+                    ["Jawaban Benar", rec.benar],
+                    ["Jawaban Salah", rec.salah],
+                    ["Skor Akhir (0-100)", rec.skor],
+                    ["Predikat Capaian", rec.predikat]
+                ];
+                const wsSummary = XLSX.utils.aoa_to_sheet(summaryData);
+                wsSummary['!cols'] = [{ wch: 28 }, { wch: 38 }];
+                XLSX.utils.book_append_sheet(wb, wsSummary, "Ringkasan Nilai");
+
+                // Sheet 2: Rincian Analisis Jawaban Per Soal
+                const detailHeader = ["No", "Studi Kasus Interaksi Sosial", "Jawaban Siswa", "Kunci Jawaban", "Status"];
+                const detailRows = rec.rincian.map(r => [r.no, r.scenario, r.studentAnswer, r.correctAnswer, r.status]);
+                const wsDetail = XLSX.utils.aoa_to_sheet([detailHeader, ...detailRows]);
+                wsDetail['!cols'] = [{ wch: 6 }, { wch: 55 }, { wch: 34 }, { wch: 34 }, { wch: 12 }];
+                XLSX.utils.book_append_sheet(wb, wsDetail, "Rincian Jawaban");
+
+                XLSX.writeFile(wb, fileName);
+                showToast(`File Excel "${fileName}" berhasil diunduh!`, '📊');
+            } else {
+                // Fallback CSV otomatis jika CDN offline
+                downloadCSVFallback([rec], fileName.replace('.xlsx', '.csv'));
+            }
+        }
+
+        function exportAllClassRecordsToExcel() {
+            playSound('click');
+            const records = getSavedRecords();
+            if (records.length === 0) {
+                showToast('Belum ada data siswa tersimpan untuk diunduh.', '⚠️');
+                return;
+            }
+
+            const fileName = `Rekap_Nilai_Sosiologi_Kelas_X.xlsx`;
+
+            if (typeof XLSX !== 'undefined') {
+                const wb = XLSX.utils.book_new();
+
+                // Sheet 1: Daftar Nilai Seluruh Siswa
+                const header = ["No", "Nama Lengkap Siswa", "Kelas", "Waktu Selesai", "Benar", "Salah", "Skor Akhir", "Predikat"];
+                const rows = records.map((r, i) => [
+                    i + 1, r.nama, r.kelas, r.waktu, r.benar, r.salah, r.skor, r.predikat
+                ]);
+                const wsRekap = XLSX.utils.aoa_to_sheet([
+                    ["REKAPITULASI NILAI GAME SOSIOLOGI KELAS X - PROSES SOSIAL ASOSIATIF & DISOSIATIF"],
+                    [],
+                    header,
+                    ...rows
+                ]);
+                wsRekap['!cols'] = [
+                    { wch: 6 }, { wch: 28 }, { wch: 12 }, { wch: 20 }, { wch: 10 }, { wch: 10 }, { wch: 14 }, { wch: 22 }
+                ];
+                XLSX.utils.book_append_sheet(wb, wsRekap, "Rekap Nilai Kelas");
+
+                // Sheet 2: Log Jawaban Seluruh Siswa
+                const logHeader = ["Nama Siswa", "Kelas", "No Soal", "Jawaban Siswa", "Kunci Jawaban", "Status"];
+                const logRows = [];
+                records.forEach(r => {
+                    if (r.rincian) {
+                        r.rincian.forEach(item => {
+                            logRows.push([r.nama, r.kelas, item.no, item.studentAnswer, item.correctAnswer, item.status]);
+                        });
+                    }
+                });
+                const wsLogs = XLSX.utils.aoa_to_sheet([logHeader, ...logRows]);
+                wsLogs['!cols'] = [{ wch: 24 }, { wch: 10 }, { wch: 10 }, { wch: 32 }, { wch: 32 }, { wch: 12 }];
+                XLSX.utils.book_append_sheet(wb, wsLogs, "Detail Butir Soal");
+
+                XLSX.writeFile(wb, fileName);
+                showToast(`Rekap Excel (${records.length} siswa) berhasil diunduh!`, '📊');
+            } else {
+                downloadCSVFallback(records, fileName.replace('.xlsx', '.csv'));
+            }
+        }
+
+        function downloadCSVFallback(records, filename) {
+            let csv = "No,Nama Siswa,Kelas,Waktu,Benar,Salah,Skor,Predikat\n";
+            records.forEach((r, idx) => {
+                csv += `${idx + 1},"${r.nama}","${r.kelas}","${r.waktu}",${r.benar},${r.salah},${r.skor},"${r.predikat}"\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            link.click();
+            showToast('File rekap berhasil diunduh (CSV)!', '📥');
+        }
+
+        /* Modal Rekap Data Siswa di Browser */
+        function openRecordsModal() {
+            openModal('modal-records');
+            const records = getSavedRecords();
+            const container = document.getElementById('records-table-container');
+
+            if (records.length === 0) {
+                container.innerHTML = `
+                    <div class="py-10 text-center text-amber-800 font-bold text-sm">
+                        📭 Belum ada data nilai siswa yang tersimpan.<br>
+                        <span class="text-xs font-semibold text-amber-600">Mainkan game hingga selesai untuk mencatat nilai otomatis.</span>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                        <tr class="bg-amber-200 text-amber-950 font-extrabold">
+                            <th class="p-2 rounded-tl-lg">No</th>
+                            <th class="p-2">Nama Siswa</th>
+                            <th class="p-2">Kelas</th>
+                            <th class="p-2">Skor</th>
+                            <th class="p-2 rounded-tr-lg">Predikat</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-amber-100 font-semibold">
+                        ${records.map((r, idx) => `
+                            <tr class="hover:bg-amber-50">
+                                <td class="p-2">${idx + 1}</td>
+                                <td class="p-2 font-bold text-amber-950">${r.nama}</td>
+                                <td class="p-2">${r.kelas}</td>
+                                <td class="p-2 font-extrabold text-emerald-700">${r.skor}</td>
+                                <td class="p-2 text-xs">${r.predikat}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function clearSavedRecords() {
+            playSound('click');
+            localStorage.removeItem(STORAGE_KEY);
+            updateSavedBadge();
+            openRecordsModal();
+            showToast('Riwayat nilai tersimpan telah dibersihkan.', '🗑️');
+        }
+
+        /* Toast Notifikasi Non-Blocking */
+        let toastTimeout = null;
+        function showToast(msg, icon = '🔔') {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = msg;
+            document.getElementById('toast-icon').textContent = icon;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3200);
+        }
+
+        /* Inisialisasi Saat Halaman Dimuat */
+        window.addEventListener('DOMContentLoaded', () => {
+            createFireflies();
+            updateSavedBadge();
+        });
+    </script>
+</body>
+</html>
